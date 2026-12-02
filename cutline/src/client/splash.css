@@ -1,0 +1,83 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: ui-rounded, 'SF Pro Rounded', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+.app {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  height: 100vh;
+  padding: 16px;
+  overflow: hidden;
+  text-align: center;
+  color: #eef1ff;
+  background: #070a17;
+}
+
+.glow {
+  position: absolute;
+  inset: -30%;
+  background:
+    radial-gradient(circle at 30% 40%, rgba(255, 61, 139, 0.35), transparent 40%),
+    radial-gradient(circle at 70% 65%, rgba(94, 242, 255, 0.28), transparent 45%);
+  filter: blur(20px);
+  animation: drift 9s ease-in-out infinite alternate;
+  z-index: 0;
+}
+
+.app > *:not(.glow) {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes drift {
+  from { transform: translate(-4%, -2%) rotate(0deg); }
+  to { transform: translate(4%, 3%) rotate(8deg); }
+}
+
+.day {
+  font-size: 0.8em;
+  letter-spacing: 0.2em;
+  color: #8a93b8;
+}
+
+.title {
+  font-size: 2.6em;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  background: linear-gradient(90deg, #5ef2ff, #ffffff 50%, #ff3d8b);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.recap {
+  max-width: 340px;
+  font-size: 0.95em;
+  line-height: 1.4;
+  color: #ffb3cf;
+}
+
+.start-button {
+  margin-top: 6px;
+  padding: 12px 28px;
+  border: none;
+  border-radius: 999px;
+  font-size: 1.05em;
+  font-weight: 800;
+  color: #05101a;
+  background: #5ef2ff;
+  box-shadow: 0 0 24px rgba(94, 242, 255, 0.55);
+  cursor: pointer;
+}
+
+.meta {
+  font-size: 0.8em;
+  color: #8a93b8;
+}
